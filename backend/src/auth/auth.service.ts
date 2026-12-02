@@ -56,5 +56,51 @@ export class AuthService {
     return { user: publicUser, accessToken: await this.sign(user.id, user.email) };
   }
 
-  // --- Mot de passe oublié (bloc 7) : à ajouter dans cette classe ---
+  async forgotPassword(dto: ForgotPasswordDto) {
+    const user = await this.prisma.user.findUnique({ where: { email: dto.email } });
+
+    if (user) {
+      const token = randomBytes(32).toString('hex');
+
+      // On invalide les anciennes demandes non utilisées, puis on crée la nouvelle
+      await this.prisma.$transaction([
+        this.prisma.passwordResetToken.deleteMany({ where: { userId: user.id, usedAt: null } }),
+        this.prisma.passwordResetToken.create({
+          data: {
+            userId: user.id,
+            tokenHash: sha256(token),
+            expiresAt: new Date(Date.now() + 60 * 60 * 1000), // 1 heure
+          },
+        }),
+      ]);
+
+      const link = `${this.config.get('FRONTEND_URL')}/reset-password?token=${token}`;
+      await this.mail.sendPasswordReset(user.email, user.firstName, link);
+    }
+
+    return { message: 'Si cet email existe, un lien de réinitialisation a été envoyé.' };
+  }
+
+  async resetPassword(dto: ResetPasswordDto) {
+    const record = await this.prisma.passwordResetToken.findUnique({
+      where: { tokenHash: sha256(dto.token) },
+    });
+
+    if (!record || record.usedAt || record.expiresAt < new Date()) {
+      throw new BadRequestException('Lien invalide ou expiré');
+    }
+
+    const passwordHash = await argon2.hash(dto.password);
+
+    // Transaction : les deux écritures réussissent ensemble ou échouent ensemble
+    await this.prisma.$transaction([
+      this.prisma.user.update({ where: { id: record.userId }, data: { passwordHash } }),
+      this.prisma.passwordResetToken.update({
+        where: { id: record.id },
+        data: { usedAt: new Date() },
+      }),
+    ]);
+
+    return { message: 'Mot de passe mis à jour. Vous pouvez vous connecter.' };
+  }
 }

@@ -27,13 +27,13 @@ export class AuthController {
     return { message: 'Déconnexion réussie' };
   }
 
- // @Post('forgot-password') @HttpCode(200)
- // forgotPassword(@Body() dto: ForgotPasswordDto) {
-   // return this.auth.forgotPassword(dto);
-  //}
+  @Post('forgot-password') @HttpCode(200)
+  forgotPassword(@Body() dto: ForgotPasswordDto) {
+   return this.auth.forgotPassword(dto);
+  }
 
- // @Post('reset-password') @HttpCode(200)
-  //resetPassword(@Body() dto: ResetPasswordDto) {
-  //  return this.auth.resetPassword(dto);
-  //}
+  @Post('reset-password') @HttpCode(200)
+  resetPassword(@Body() dto: ResetPasswordDto) {
+    return this.auth.resetPassword(dto);
+  }
 }
