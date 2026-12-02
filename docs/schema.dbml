@@ -1,0 +1,89 @@
+Enum project_status {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+Enum member_role {
+  OWNER
+  ADMIN
+  TEAM
+}
+
+Enum ticket_status {
+  TODO
+  IN_PROGRESS
+  IN_REVIEW
+  DONE
+}
+
+Table users {
+  id uuid [pk]
+  first_name varchar [not null]
+  last_name varchar [not null]
+  phone varchar [not null]
+  email varchar [not null, unique]
+  password_hash varchar [not null]
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table password_reset_tokens {
+  id uuid [pk]
+  user_id uuid [not null, ref: > users.id]
+  token_hash varchar [not null]
+  expires_at timestamptz [not null]
+  used_at timestamptz
+}
+
+Table projects {
+  id uuid [pk]
+  name varchar [not null]
+  description text [not null]
+  status project_status [not null, default: 'ACTIVE']
+  owner_id uuid [not null, ref: > users.id]
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table project_members {
+  project_id uuid [ref: > projects.id]
+  user_id uuid [ref: > users.id]
+  role member_role [not null]
+  joined_at timestamptz
+
+  indexes {
+    (project_id, user_id) [pk]
+  }
+}
+
+Table tickets {
+  id uuid [pk]
+  project_id uuid [not null, ref: > projects.id]
+  creator_id uuid [not null, ref: > users.id]
+  title varchar [not null]
+  description text [not null]
+  status ticket_status [not null, default: 'TODO']
+  due_date date [not null]
+  created_at timestamptz
+  updated_at timestamptz
+}
+
+Table ticket_assignees {
+  ticket_id uuid [ref: > tickets.id]
+  user_id uuid [ref: > users.id]
+  assigned_at timestamptz
+
+  indexes {
+    (ticket_id, user_id) [pk]
+  }
+}
+
+Table comments {
+  id uuid [pk]
+  ticket_id uuid [not null, ref: > tickets.id]
+  author_id uuid [not null, ref: > users.id]
+  content text [not null]
+  created_at timestamptz
+  updated_at timestamptz
+}
