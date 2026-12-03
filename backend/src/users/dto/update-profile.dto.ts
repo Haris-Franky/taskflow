@@ -8,7 +8,7 @@ export class UpdateProfileDto {
   @IsOptional() @IsNotEmpty() @MaxLength(100)
   lastName?: string;
 
-  @IsOptional() @Matches(/^\+?[0-9\s-]{8,15}$/, { message: 'Numéro de téléphone invalide' })
+  @IsOptional() @Matches(/^\+?[0-9\s-]{8,20}$/, { message: 'Numéro de téléphone invalide' })
   phone?: string;
 
   @IsOptional()

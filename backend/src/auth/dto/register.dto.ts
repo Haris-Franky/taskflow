@@ -11,7 +11,7 @@ export class RegisterDto {
   @IsNotEmpty() @MaxLength(100)
   lastName: string;
 
-  @Matches(/^\+?[0-9\s-]{8,15}$/, { message: 'Numéro de téléphone invalide' })
+  @Matches(/^\+?[0-9\s-]{8,20}$/, { message: 'Numéro de téléphone invalide' })
   phone: string;
 
   @Transform(normalizeEmail) @IsEmail()

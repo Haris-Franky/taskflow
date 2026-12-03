@@ -1,1 +1,9 @@
-export default function App() { return <h1>TaskFlow</h1>; }
+import { Button } from '@/components/ui/button';
+
+export default function App() {
+  return (
+    <div className="p-8">
+      <Button>Test</Button>
+    </div>
+  );
+}
