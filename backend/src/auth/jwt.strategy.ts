@@ -1,13 +1,15 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { InjectModel } from '@nestjs/mongoose';
 import { PassportStrategy } from '@nestjs/passport';
+import { isMongoId } from 'class-validator';
+import { Model } from 'mongoose';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { PrismaService } from '../prisma/prisma.service';
-import { publicUserSelect } from '../users/users.constants';
+import { User } from '../schemas/user.schema';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(config: ConfigService, private prisma: PrismaService) {
+  constructor(config: ConfigService, @InjectModel(User.name) private userModel: Model<User>) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
@@ -15,13 +17,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  // Appelé à chaque requête protégée : le résultat devient req.user
   async validate(payload: { sub: string }) {
-    const user = await this.prisma.user.findUnique({
-      where: { id: payload.sub },
-      select: publicUserSelect,
-    });
+    // Un ancien token (Postgres) contient un UUID : il est refusé proprement
+    if (!isMongoId(payload.sub)) throw new UnauthorizedException();
+    const user = await this.userModel.findById(payload.sub);
     if (!user) throw new UnauthorizedException();
-    return user;
+    return user.toJSON(); // objet simple avec `id`, sans passwordHash
   }
 }

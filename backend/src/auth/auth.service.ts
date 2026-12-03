@@ -1,11 +1,14 @@
 import { BadRequestException, ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import { InjectModel } from '@nestjs/mongoose';
 import * as argon2 from 'argon2';
 import { createHash, randomBytes } from 'crypto';
+import { Model } from 'mongoose';
+import { isDuplicateKey } from '../common/mongo-errors';
 import { MailService } from '../mail/mail.service';
-import { PrismaService } from '../prisma/prisma.service';
-import { publicUserSelect } from '../users/users.constants';
+import { PasswordResetToken } from '../schemas/password-reset-token.schema';
+import { User } from '../schemas/user.schema';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
@@ -16,11 +19,11 @@ const sha256 = (value: string) => createHash('sha256').update(value).digest('hex
 @Injectable()
 export class AuthService {
   constructor(
-    private prisma: PrismaService,
+    @InjectModel(User.name) private userModel: Model<User>,
+    @InjectModel(PasswordResetToken.name) private tokenModel: Model<PasswordResetToken>,
     private jwt: JwtService,
     private mail: MailService,
     private config: ConfigService,
-    
   ) {}
 
   private sign(userId: string, email: string) {
@@ -28,51 +31,44 @@ export class AuthService {
   }
 
   async register(dto: RegisterDto) {
-    const exists = await this.prisma.user.findUnique({ where: { email: dto.email } });
-    if (exists) throw new ConflictException('Cet email est déjà utilisé');
-
     const passwordHash = await argon2.hash(dto.password);
-    const user = await this.prisma.user.create({
-      data: {
+    try {
+      const user = await this.userModel.create({
         firstName: dto.firstName,
         lastName: dto.lastName,
         phone: dto.phone,
         email: dto.email,
         passwordHash,
-      },
-      select: publicUserSelect,
-    });
-
-    return { user, accessToken: await this.sign(user.id, user.email) };
+      });
+      return { user: user.toJSON(), accessToken: await this.sign(user.id, user.email) };
+    } catch (error) {
+      // L'unicité est garantie par l'index unique : pas de "vérifier puis insérer" (course possible)
+      if (isDuplicateKey(error)) throw new ConflictException('Cet email est déjà utilisé');
+      throw error;
+    }
   }
 
   async login(dto: LoginDto) {
-    const user = await this.prisma.user.findUnique({ where: { email: dto.email } });
-    // Même message dans les deux cas : on ne révèle pas si l'email existe
+    const user = await this.userModel.findOne({ email: dto.email }).select('+passwordHash');
     const valid = user && (await argon2.verify(user.passwordHash, dto.password));
     if (!user || !valid) throw new UnauthorizedException('Email ou mot de passe incorrect');
 
-    const { passwordHash, ...publicUser } = user;
-    return { user: publicUser, accessToken: await this.sign(user.id, user.email) };
+    return { user: user.toJSON(), accessToken: await this.sign(user.id, user.email) };
   }
 
   async forgotPassword(dto: ForgotPasswordDto) {
-    const user = await this.prisma.user.findUnique({ where: { email: dto.email } });
+    const user = await this.userModel.findOne({ email: dto.email });
 
     if (user) {
       const token = randomBytes(32).toString('hex');
 
       // On invalide les anciennes demandes non utilisées, puis on crée la nouvelle
-      await this.prisma.$transaction([
-        this.prisma.passwordResetToken.deleteMany({ where: { userId: user.id, usedAt: null } }),
-        this.prisma.passwordResetToken.create({
-          data: {
-            userId: user.id,
-            tokenHash: sha256(token),
-            expiresAt: new Date(Date.now() + 60 * 60 * 1000), // 1 heure
-          },
-        }),
-      ]);
+      await this.tokenModel.deleteMany({ userId: user._id, usedAt: null });
+      await this.tokenModel.create({
+        userId: user._id,
+        tokenHash: sha256(token),
+        expiresAt: new Date(Date.now() + 60 * 60 * 1000), // 1 heure
+      });
 
       const link = `${this.config.get('FRONTEND_URL')}/reset-password?token=${token}`;
       await this.mail.sendPasswordReset(user.email, user.firstName, link);
@@ -82,24 +78,19 @@ export class AuthService {
   }
 
   async resetPassword(dto: ResetPasswordDto) {
-    const record = await this.prisma.passwordResetToken.findUnique({
-      where: { tokenHash: sha256(dto.token) },
-    });
+    const now = new Date();
 
-    if (!record || record.usedAt || record.expiresAt < new Date()) {
-      throw new BadRequestException('Lien invalide ou expiré');
-    }
+    // Une seule opération atomique : on vérifie ET on consomme le token.
+    // Deux requêtes simultanées avec le même lien ne peuvent pas réussir toutes les deux.
+    // (expiresAt est testé aussi, car l'index TTL ne purge que toutes les ~60 secondes)
+    const record = await this.tokenModel.findOneAndUpdate(
+      { tokenHash: sha256(dto.token), usedAt: null, expiresAt: { $gt: now } },
+      { usedAt: now },
+    );
+    if (!record) throw new BadRequestException('Lien invalide ou expiré');
 
     const passwordHash = await argon2.hash(dto.password);
-
-    // Transaction : les deux écritures réussissent ensemble ou échouent ensemble
-    await this.prisma.$transaction([
-      this.prisma.user.update({ where: { id: record.userId }, data: { passwordHash } }),
-      this.prisma.passwordResetToken.update({
-        where: { id: record.id },
-        data: { usedAt: new Date() },
-      }),
-    ]);
+    await this.userModel.updateOne({ _id: record.userId }, { passwordHash });
 
     return { message: 'Mot de passe mis à jour. Vous pouvez vous connecter.' };
   }

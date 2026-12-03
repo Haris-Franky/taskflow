@@ -1,27 +1,18 @@
 services:
-  postgres:
-    image: postgres:16
-    container_name: taskflow-postgres
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
-    ports:
-      - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
-      interval: 5s
-      retries: 5
-
   mongo:
     image: mongo:7
     container_name: taskflow-mongo
+    command: ["--replSet", "rs0", "--bind_ip_all"]
     ports:
       - "27017:27017"
     volumes:
       - mongodata:/data/db
+    healthcheck:
+      test: >
+        mongosh --quiet --eval "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}).ok }"
+      interval: 5s
+      retries: 10
+      start_period: 10s
 
   mailpit:
     image: axllent/mailpit
@@ -31,5 +22,4 @@ services:
       - "1025:1025"
 
 volumes:
-  pgdata:
   mongodata:

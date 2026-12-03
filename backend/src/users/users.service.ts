@@ -1,32 +1,43 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
-import { UpdateProfileDto } from './dto/update-profile.dto';
-import { publicUserSelect } from './users.constants';
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
 import * as argon2 from 'argon2';
+import { Model } from 'mongoose';
+import { isDuplicateKey } from '../common/mongo-errors';
+import { PasswordResetToken } from '../schemas/password-reset-token.schema';
+import { User } from '../schemas/user.schema';
 import { ChangePasswordDto } from './dto/change-password.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 
 @Injectable()
 export class UsersService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    @InjectModel(User.name) private userModel: Model<User>,
+    @InjectModel(PasswordResetToken.name) private tokenModel: Model<PasswordResetToken>,
+  ) {}
 
   async findMe(id: string) {
-    const user = await this.prisma.user.findUnique({ where: { id }, select: publicUserSelect });
+    const user = await this.userModel.findById(id);
     if (!user) throw new NotFoundException('Utilisateur introuvable');
-    return user;
+    return user.toJSON();
   }
 
   async updateMe(id: string, dto: UpdateProfileDto) {
-    if (dto.email) {
-      const other = await this.prisma.user.findUnique({ where: { email: dto.email } });
-      if (other && other.id !== id) throw new ConflictException('Cet email est déjà utilisé');
+    try {
+      const user = await this.userModel.findByIdAndUpdate(
+        id,
+        { $set: { ...dto } },
+        { new: true, runValidators: true },
+      );
+      if (!user) throw new NotFoundException('Utilisateur introuvable');
+      return user.toJSON();
+    } catch (error) {
+      if (isDuplicateKey(error)) throw new ConflictException('Cet email est déjà utilisé');
+      throw error;
     }
-    return this.prisma.user.update({ where: { id }, data: dto, select: publicUserSelect });
   }
 
   async changePassword(id: string, dto: ChangePasswordDto) {
-    // On a besoin du hash ici (publicUserSelect ne le contient pas)
-    const user = await this.prisma.user.findUnique({ where: { id } });
+    const user = await this.userModel.findById(id).select('+passwordHash');
     if (!user) throw new NotFoundException('Utilisateur introuvable');
 
     const valid = await argon2.verify(user.passwordHash, dto.currentPassword);
@@ -36,13 +47,10 @@ export class UsersService {
       throw new BadRequestException("Le nouveau mot de passe doit être différent de l'ancien");
     }
 
-    const passwordHash = await argon2.hash(dto.newPassword);
-
-    // Transaction : changement du mot de passe + invalidation des liens "mot de passe oublié" en attente
-    await this.prisma.$transaction([
-      this.prisma.user.update({ where: { id }, data: { passwordHash } }),
-      this.prisma.passwordResetToken.deleteMany({ where: { userId: id, usedAt: null } }),
-    ]);
+    user.passwordHash = await argon2.hash(dto.newPassword);
+    await user.save();
+    // On invalide les liens "mot de passe oublié" en attente
+    await this.tokenModel.deleteMany({ userId: user._id, usedAt: null });
 
     return { message: 'Mot de passe modifié avec succès' };
   }

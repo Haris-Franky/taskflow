@@ -1,4 +1,4 @@
-import { MemberRole } from '@prisma/client';
+import { MemberRole } from '../../schemas/project.schema';
 import { Transform } from 'class-transformer';
 import { IsEmail, IsIn } from 'class-validator';
 

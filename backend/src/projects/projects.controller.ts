@@ -1,13 +1,14 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
-import { MemberRole, ProjectMember } from '@prisma/client';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { MemberRole } from '../schemas/project.schema';
 import { CurrentMember } from './decorators/current-member.decorator';
 import { ProjectRoles } from './decorators/project-roles.decorator';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { UpdateProjectDto } from './dto/update-project.dto';
 import { ProjectMemberGuard } from './guards/project-member.guard';
 import { ProjectsService } from './projects.service';
+import { ProjectMembership } from './projects.types';
 
 @Controller('projects')
 @UseGuards(JwtAuthGuard)
@@ -26,7 +27,7 @@ export class ProjectsController {
 
   @Get(':id')
   @UseGuards(ProjectMemberGuard)
-  findOne(@Param('id') id: string, @CurrentMember() member: ProjectMember) {
+  findOne(@Param('id') id: string, @CurrentMember() member: ProjectMembership) {
     return this.projects.findOne(id, member.role);
   }
 
@@ -37,7 +38,6 @@ export class ProjectsController {
     return this.projects.update(id, dto);
   }
 
-  // Seul le propriétaire (créateur) peut supprimer
   @Delete(':id')
   @ProjectRoles(MemberRole.OWNER)
   @UseGuards(ProjectMemberGuard)

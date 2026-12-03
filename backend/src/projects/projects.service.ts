@@ -1,60 +1,100 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { MemberRole, ProjectStatus } from '@prisma/client';
-import { PrismaService } from '../prisma/prisma.service';
+import { InjectConnection, InjectModel } from '@nestjs/mongoose';
+import { Connection, Model, Types } from 'mongoose';
+import { oid } from '../common/object-id';
+import { Comment } from '../schemas/comment.schema';
+import { MemberRole, Project, ProjectStatus } from '../schemas/project.schema';
+import { Ticket } from '../schemas/ticket.schema';
+import { User } from '../schemas/user.schema';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { UpdateProjectDto } from './dto/update-project.dto';
 
-const personSelect = { id: true, firstName: true, lastName: true, email: true } as const;
-const counts = { _count: { select: { members: true, tickets: true } } } as const;
-
 @Injectable()
 export class ProjectsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    @InjectModel(Project.name) private projectModel: Model<Project>,
+    @InjectModel(Ticket.name) private ticketModel: Model<Ticket>,
+    @InjectModel(Comment.name) private commentModel: Model<Comment>,
+    @InjectModel(User.name) private userModel: Model<User>,
+    @InjectConnection() private connection: Connection,
+  ) {}
 
-  // Transaction : le projet ET la ligne "propriétaire" sont créés ensemble, ou rien
+  // Une seule écriture : le propriétaire est embarqué dans le document du projet
   async create(userId: string, dto: CreateProjectDto) {
-    return this.prisma.$transaction(async (tx) => {
-      const project = await tx.project.create({
-        data: {
-          name: dto.name,
-          description: dto.description,
-          status: dto.status ?? ProjectStatus.ACTIVE,
-          ownerId: userId,
-        },
-      });
-      await tx.projectMember.create({
-        data: { projectId: project.id, userId, role: MemberRole.OWNER },
-      });
-      return { ...project, myRole: MemberRole.OWNER };
+    const project = await this.projectModel.create({
+      name: dto.name,
+      description: dto.description,
+      status: dto.status ?? ProjectStatus.ACTIVE,
+      ownerId: oid(userId),
+      members: [{ userId: oid(userId), role: MemberRole.OWNER, joinedAt: new Date() }],
     });
+    const { members, ...rest } = project.toJSON();
+    return {
+      ...rest,
+      myRole: MemberRole.OWNER,
+      _count: { members: members.length, tickets: 0 },
+    };
   }
 
-  // Les projets dont l'utilisateur est membre (quel que soit son rôle)
+  // Les projets dont l'utilisateur est membre, avec le nombre de tickets (pipeline d'agrégation)
   async findAllForUser(userId: string) {
-    const memberships = await this.prisma.projectMember.findMany({
-      where: { userId },
-      include: { project: { include: counts } },
-      orderBy: { project: { updatedAt: 'desc' } },
+    const uid = oid(userId);
+    const projects = await this.projectModel.find({ 'members.userId': uid }).sort({ updatedAt: -1 });
+    const counts = await this.ticketModel.aggregate<{ _id: Types.ObjectId; n: number }>([
+      // Attention : dans un pipeline, Mongoose ne convertit PAS les chaînes en ObjectId
+      { $match: { projectId: { $in: projects.map((p) => p._id) } } },
+      { $group: { _id: '$projectId', n: { $sum: 1 } } },
+    ]);
+    const ticketCount = new Map(counts.map((c) => [String(c._id), c.n]));
+
+    return projects.map((p) => {
+      const { members, ...rest } = p.toJSON();
+      return {
+        ...rest,
+        myRole: p.members.find((m) => m.userId.equals(uid))?.role,
+        _count: { members: members.length, tickets: ticketCount.get(p.id) ?? 0 },
+      };
     });
-    return memberships.map((m) => ({ ...m.project, myRole: m.role }));
   }
 
   async findOne(id: string, myRole: MemberRole) {
-    const project = await this.prisma.project.findUnique({
-      where: { id },
-      include: { owner: { select: personSelect }, ...counts },
-    });
+    const project = await this.projectModel.findById(id);
     if (!project) throw new NotFoundException('Projet introuvable');
-    return { ...project, myRole };
+    const [owner, tickets] = await Promise.all([
+      this.userModel.findById(project.ownerId).select('firstName lastName email'),
+      this.ticketModel.countDocuments({ projectId: project._id }),
+    ]);
+    const { members, ...rest } = project.toJSON();
+    return {
+      ...rest,
+      owner: owner?.toJSON() ?? null,
+      myRole,
+      _count: { members: members.length, tickets },
+    };
   }
 
-  update(id: string, dto: UpdateProjectDto) {
-    return this.prisma.project.update({ where: { id }, data: dto });
+  async update(id: string, dto: UpdateProjectDto) {
+    const project = await this.projectModel.findByIdAndUpdate(
+      id,
+      { $set: { ...dto } },
+      { new: true, runValidators: true },
+    );
+    if (!project) throw new NotFoundException('Projet introuvable');
+    return project.toJSON();
   }
 
-  // ON DELETE CASCADE supprime membres, tickets, assignations et commentaires
+  // Remplace ON DELETE CASCADE : transaction multi-documents (nécessite le replica set)
   async remove(id: string) {
-    await this.prisma.project.delete({ where: { id } });
+    const projectId = oid(id);
+    await this.connection.transaction(async (session) => {
+      const tickets = await this.ticketModel.find({ projectId }, { _id: 1 }, { session }).lean();
+      await this.commentModel.deleteMany(
+        { ticketId: { $in: tickets.map((t) => t._id) } },
+        { session },
+      );
+      await this.ticketModel.deleteMany({ projectId }, { session });
+      await this.projectModel.deleteOne({ _id: projectId }, { session });
+    });
     return { message: 'Projet supprimé' };
   }
 }
