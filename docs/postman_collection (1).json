@@ -1,0 +1,578 @@
+{
+  "info": {
+    "_postman_id": "d77c5102-0d4d-4423-bd9d-39e3bc7ef17e",
+    "name": "TaskFlow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60278028"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"firstName\": \"Fonsi\",\r\n  \"lastName\": \"Louis\",\r\n  \"phone\": \"+261340000022\",\r\n  \"email\": \"autre@test.com\",\r\n  \"password\": \"Louis12345\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"dan@test.com\",\r\n  \"password\":\"Password123!\"\r\n}\r\n  ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "information",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMDcwZGRhYy1lMjc2LTQ0NGUtYWY3NC03ZDdjNGZhYjdkYmYiLCJlbWFpbCI6ImhhcmlzMkB0ZXN0LmNvbSIsImlhdCI6MTc5NjIzMjUwMCwiZXhwIjoxNzk2MzE4OTAwfQ.2nNS8wx_bm5IcMaa3fHOYbTS5IgBA9kdQL2MOfCFgyo",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/users/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "changeName",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMDcwZGRhYy1lMjc2LTQ0NGUtYWY3NC03ZDdjNGZhYjdkYmYiLCJlbWFpbCI6ImhhcmlzMkB0ZXN0LmNvbSIsImlhdCI6MTc5NjIzMjUwMCwiZXhwIjoxNzk2MzE4OTAwfQ.2nNS8wx_bm5IcMaa3fHOYbTS5IgBA9kdQL2MOfCFgyo",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"autre@test.com\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deconnexion",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMDcwZGRhYy1lMjc2LTQ0NGUtYWY3NC03ZDdjNGZhYjdkYmYiLCJlbWFpbCI6ImhhcmlzMkB0ZXN0LmNvbSIsImlhdCI6MTc5NjIzMjUwMCwiZXhwIjoxNzk2MzE4OTAwfQ.2nNS8wx_bm5IcMaa3fHOYbTS5IgBA9kdQL2MOfCFgyo",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/auth/logout",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "forgetmdp",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"haris@test.com\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/forgot-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "forgot-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "forgetmdp2",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"inconnu@test.com\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/forgot-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "forgot-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "MdpReset",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"token\": \"7e8f756e8ae18aad1139e8490c799ab2f088acad215de7b42ab297d3d50ecb59\", \"password\": \"NewPassword123\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/reset-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "reset-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "creationProjet",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk2NDE0NDE4LCJleHAiOjE3OTY1MDA4MTh9.5AdXd2hFKoP6_PsA-p-jqpofysy840gwV4Myr1b2dks",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Refonte Site Web\",\r\n  \"description\": \"Migration de l'application TaskFlow vers MongoDB et React\",\r\n  \"status\": \"ACTIVE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/projects",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk2MjkzNDU3LCJleHAiOjE3OTYzNzk4NTd9.KePP-l3ZrwFN9QsJjR49e3999etqMiy75aYNA1mBOj4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/projects/6b114945334d786ac10e4c52/members",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects",
+            "6b114945334d786ac10e4c52",
+            "members"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "testAPI",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk2MjkzNDU3LCJleHAiOjE3OTYzNzk4NTd9.KePP-l3ZrwFN9QsJjR49e3999etqMiy75aYNA1mBOj4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/projects",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ajoutMember",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJlN2ViZTQ0OGFjNzYwMmQ1NjYiLCJlbWFpbCI6ImJvYkB0ZXN0LmNvbSIsImlhdCI6MTc5NjQxMzg3NCwiZXhwIjoxNzk2NTAwMjc0fQ.eP0TWL7i3Cv_hfpPGf5N8RPDYXw2R5zpgriSwDDbfjI",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"dan@test.com\",\r\n  \"role\": \"TEAM\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/projects/6b114945334d786ac10e4c52/members",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects",
+            "6b114945334d786ac10e4c52",
+            "members"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "les members",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk2NDEyNzU3LCJleHAiOjE3OTY0OTkxNTd9.lqhPCRif4OzZiH-t8K6cKwdCyCvopaJQFa30jZq1RGA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "es ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/projects/6b114945334d786ac10e4c52/members",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects",
+            "6b114945334d786ac10e4c52",
+            "members"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "test role",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk2NDEyNzU3LCJleHAiOjE3OTY0OTkxNTd9.lqhPCRif4OzZiH-t8K6cKwdCyCvopaJQFa30jZq1RGA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"dan@test.com\",\r\n  \"role\": \"OWNER\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/projects/6b114945334d786ac10e4c52/members",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects",
+            "6b114945334d786ac10e4c52",
+            "members"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "patch",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJlN2ViZTQ0OGFjNzYwMmQ1NjYiLCJlbWFpbCI6ImJvYkB0ZXN0LmNvbSIsImlhdCI6MTc5NjQxMzg3NCwiZXhwIjoxNzk2NTAwMjc0fQ.eP0TWL7i3Cv_hfpPGf5N8RPDYXw2R5zpgriSwDDbfjI",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Refonte Site Web v2\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/projects/6b114945334d786ac10e4c52",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects",
+            "6b114945334d786ac10e4c52"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk2NDE0NDE4LCJleHAiOjE3OTY1MDA4MTh9.5AdXd2hFKoP6_PsA-p-jqpofysy840gwV4Myr1b2dks",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/projects/6b114945334d786ac10e4c52/members/6b113309ebe448ac7602d568",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects",
+            "6b114945334d786ac10e4c52",
+            "members",
+            "6b113309ebe448ac7602d568"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ]
+}
