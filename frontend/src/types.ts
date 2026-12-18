@@ -27,3 +27,49 @@ export interface User {
     createdAt: string;
     _count: { members: number; tickets: number };
   }
+
+  export interface Person {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+  }
+  
+  export interface ProjectDetail extends Project {
+    owner: Person | null;
+  }
+  
+  export interface Member {
+    projectId: string;
+    userId: string;
+    role: MemberRole;
+    joinedAt: string;
+    user: Person | null;
+  }
+  
+  export type TicketStatus = 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
+  
+  export interface Ticket {
+    id: string;
+    projectId: string;
+    creatorId: string;
+    title: string;
+    description: string;
+    status: TicketStatus;
+    dueDate: string; // ISO, minuit UTC
+    createdAt: string;
+    updatedAt: string;
+    creator: Person | null;
+    assignees: Person[];
+  }
+  
+  // Nommé TicketComment pour ne pas entrer en conflit avec le type DOM « Comment »
+  export interface TicketComment {
+    id: string;
+    ticketId: string;
+    authorId: string;
+    content: string;
+    createdAt: string;
+    updatedAt: string;
+    author: Person | null;
+  }

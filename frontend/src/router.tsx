@@ -7,6 +7,9 @@ import LoginPage from '@/pages/LoginPage';
 import ProjectsPage from '@/pages/ProjectsPage';
 import RegisterPage from '@/pages/RegisterPage';
 import ResetPasswordPage from '@/pages/ResetPasswordPage';
+import ProjectLayout from '@/components/projects/ProjectLayout';
+import ProjectBoardPage from '@/pages/ProjectBoardPage';
+import ProjectMembersPage from '@/pages/ProjectMembersPage';
 
 export const router = createBrowserRouter([
   {
@@ -25,7 +28,15 @@ export const router = createBrowserRouter([
         element: <AppLayout />,
         children: [
           { path: '/', element: <Navigate to="/projects" replace /> },
-          { path: '/projects', element: <ProjectsPage /> },
+{ path: '/projects', element: <ProjectsPage /> },
+{
+  path: '/projects/:projectId',
+  element: <ProjectLayout />,
+  children: [
+    { index: true, element: <ProjectBoardPage /> },
+    { path: 'members', element: <ProjectMembersPage /> },
+  ],
+},
         ],
       },
     ],
