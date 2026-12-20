@@ -10,6 +10,7 @@ import ResetPasswordPage from '@/pages/ResetPasswordPage';
 import ProjectLayout from '@/components/projects/ProjectLayout';
 import ProjectBoardPage from '@/pages/ProjectBoardPage';
 import ProjectMembersPage from '@/pages/ProjectMembersPage';
+import TicketPage from '@/pages/TicketPage';
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
         children: [
           { path: '/', element: <Navigate to="/projects" replace /> },
 { path: '/projects', element: <ProjectsPage /> },
+{ path: '/tickets/:ticketId', element: <TicketPage /> },
 {
   path: '/projects/:projectId',
   element: <ProjectLayout />,
