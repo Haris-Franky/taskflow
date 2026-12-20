@@ -68,19 +68,31 @@
     },
     {
       "name": "information",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
       "request": {
         "auth": {
           "type": "bearer",
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMDcwZGRhYy1lMjc2LTQ0NGUtYWY3NC03ZDdjNGZhYjdkYmYiLCJlbWFpbCI6ImhhcmlzMkB0ZXN0LmNvbSIsImlhdCI6MTc5NjIzMjUwMCwiZXhwIjoxNzk2MzE4OTAwfQ.2nNS8wx_bm5IcMaa3fHOYbTS5IgBA9kdQL2MOfCFgyo",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzMwOWViZTQ0OGFjNzYwMmQ1NjgiLCJlbWFpbCI6ImRhbkB0ZXN0LmNvbSIsImlhdCI6MTc5Nzc2ODUyOCwiZXhwIjoxNzk3ODU0OTI4fQ.3LjBQtJgn0J7EfBzi0ukTaU6siMQDNq82BBHMkJrveU",
               "type": "string"
             }
           ]
         },
         "method": "GET",
         "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "http://localhost:3000/api/users/me",
           "protocol": "http",
@@ -105,7 +117,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMDcwZGRhYy1lMjc2LTQ0NGUtYWY3NC03ZDdjNGZhYjdkYmYiLCJlbWFpbCI6ImhhcmlzMkB0ZXN0LmNvbSIsImlhdCI6MTc5NjIzMjUwMCwiZXhwIjoxNzk2MzE4OTAwfQ.2nNS8wx_bm5IcMaa3fHOYbTS5IgBA9kdQL2MOfCFgyo",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzMwOWViZTQ0OGFjNzYwMmQ1NjgiLCJlbWFpbCI6ImRhbkB0ZXN0LmNvbSIsImlhdCI6MTc5Nzc2ODUyOCwiZXhwIjoxNzk3ODU0OTI4fQ.3LjBQtJgn0J7EfBzi0ukTaU6siMQDNq82BBHMkJrveU",
               "type": "string"
             }
           ]
@@ -114,7 +126,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\"email\": \"autre@test.com\"}",
+          "raw": "{\"lastName\": \"Leray\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -145,7 +157,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMDcwZGRhYy1lMjc2LTQ0NGUtYWY3NC03ZDdjNGZhYjdkYmYiLCJlbWFpbCI6ImhhcmlzMkB0ZXN0LmNvbSIsImlhdCI6MTc5NjIzMjUwMCwiZXhwIjoxNzk2MzE4OTAwfQ.2nNS8wx_bm5IcMaa3fHOYbTS5IgBA9kdQL2MOfCFgyo",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzMwOWViZTQ0OGFjNzYwMmQ1NjgiLCJlbWFpbCI6ImRhbkB0ZXN0LmNvbSIsImlhdCI6MTc5Nzc2ODUyOCwiZXhwIjoxNzk3ODU0OTI4fQ.3LjBQtJgn0J7EfBzi0ukTaU6siMQDNq82BBHMkJrveU",
               "type": "string"
             }
           ]
@@ -175,7 +187,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\"email\": \"haris@test.com\"}",
+          "raw": "{\"email\": \"dan@test.com\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -266,7 +278,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk2NDE0NDE4LCJleHAiOjE3OTY1MDA4MTh9.5AdXd2hFKoP6_PsA-p-jqpofysy840gwV4Myr1b2dks",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk3NzY4OTE5LCJleHAiOjE3OTc4NTUzMTl9.6TPyB0VBaOPkLqbb1EfkPqJcGhp2SFVoCg0tSF-rlp0",
               "type": "string"
             }
           ]
@@ -275,7 +287,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"name\": \"Refonte Site Web\",\r\n  \"description\": \"Migration de l'application TaskFlow vers MongoDB et React\",\r\n  \"status\": \"ACTIVE\"\r\n}",
+          "raw": "{\r\n  \"name\": \"Refonte Site Web 2\",\r\n  \"description\": \"Migration de l'application TaskFlow vers MongoDB et React\",\r\n  \"status\": \"ACTIVE\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -346,7 +358,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk2MjkzNDU3LCJleHAiOjE3OTYzNzk4NTd9.KePP-l3ZrwFN9QsJjR49e3999etqMiy75aYNA1mBOj4",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk3NzY4OTE5LCJleHAiOjE3OTc4NTUzMTl9.6TPyB0VBaOPkLqbb1EfkPqJcGhp2SFVoCg0tSF-rlp0",
               "type": "string"
             }
           ]
@@ -376,7 +388,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJlN2ViZTQ0OGFjNzYwMmQ1NjYiLCJlbWFpbCI6ImJvYkB0ZXN0LmNvbSIsImlhdCI6MTc5NjQxMzg3NCwiZXhwIjoxNzk2NTAwMjc0fQ.eP0TWL7i3Cv_hfpPGf5N8RPDYXw2R5zpgriSwDDbfjI",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk3NzY4OTE5LCJleHAiOjE3OTc4NTUzMTl9.6TPyB0VBaOPkLqbb1EfkPqJcGhp2SFVoCg0tSF-rlp0",
               "type": "string"
             }
           ]
@@ -385,7 +397,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"email\": \"dan@test.com\",\r\n  \"role\": \"TEAM\"\r\n}",
+          "raw": "{\r\n  \"email\": \"chloe@test.com\",\r\n  \"role\": \"TEAM\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -393,7 +405,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:3000/api/projects/6b114945334d786ac10e4c52/members",
+          "raw": "http://localhost:3000/api/projects/6b27c6fab1dafabcd3315aef/members",
           "protocol": "http",
           "host": [
             "localhost"
@@ -402,7 +414,7 @@
           "path": [
             "api",
             "projects",
-            "6b114945334d786ac10e4c52",
+            "6b27c6fab1dafabcd3315aef",
             "members"
           ]
         }
@@ -420,7 +432,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk2NDEyNzU3LCJleHAiOjE3OTY0OTkxNTd9.lqhPCRif4OzZiH-t8K6cKwdCyCvopaJQFa30jZq1RGA",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk3NzY4OTE5LCJleHAiOjE3OTc4NTUzMTl9.6TPyB0VBaOPkLqbb1EfkPqJcGhp2SFVoCg0tSF-rlp0",
               "type": "string"
             }
           ]
@@ -429,7 +441,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "es ",
+          "raw": "",
           "options": {
             "raw": {
               "language": "json"
@@ -437,7 +449,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:3000/api/projects/6b114945334d786ac10e4c52/members",
+          "raw": "http://localhost:3000/api/projects/6b27c6fab1dafabcd3315aef/members",
           "protocol": "http",
           "host": [
             "localhost"
@@ -446,7 +458,7 @@
           "path": [
             "api",
             "projects",
-            "6b114945334d786ac10e4c52",
+            "6b27c6fab1dafabcd3315aef",
             "members"
           ]
         }
@@ -461,7 +473,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk2NDEyNzU3LCJleHAiOjE3OTY0OTkxNTd9.lqhPCRif4OzZiH-t8K6cKwdCyCvopaJQFa30jZq1RGA",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJjZmViZTQ0OGFjNzYwMmQ1NjUiLCJlbWFpbCI6ImFsaWNlQHRlc3QuY29tIiwiaWF0IjoxNzk3NzY4OTE5LCJleHAiOjE3OTc4NTUzMTl9.6TPyB0VBaOPkLqbb1EfkPqJcGhp2SFVoCg0tSF-rlp0",
               "type": "string"
             }
           ]
@@ -478,7 +490,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:3000/api/projects/6b114945334d786ac10e4c52/members",
+          "raw": "http://localhost:3000/api/projects/6b27c6fab1dafabcd3315aef/members",
           "protocol": "http",
           "host": [
             "localhost"
@@ -487,7 +499,7 @@
           "path": [
             "api",
             "projects",
-            "6b114945334d786ac10e4c52",
+            "6b27c6fab1dafabcd3315aef",
             "members"
           ]
         }
@@ -562,6 +574,240 @@
             "6b114945334d786ac10e4c52",
             "members",
             "6b113309ebe448ac7602d568"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "info d'un projet",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJlN2ViZTQ0OGFjNzYwMmQ1NjYiLCJlbWFpbCI6ImJvYkB0ZXN0LmNvbSIsImlhdCI6MTc5Nzc3MTI3NiwiZXhwIjoxNzk3ODU3Njc2fQ.Dx4HTZVTRfAH1EmzDnwQE1OaeZ-ggWbTtWR3YNHTfe4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/projects/6b27c6fab1dafabcd3315aef/tickets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects",
+            "6b27c6fab1dafabcd3315aef",
+            "tickets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "creation d'un planning",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJmYWViZTQ0OGFjNzYwMmQ1NjciLCJlbWFpbCI6ImNobG9lQHRlc3QuY29tIiwiaWF0IjoxNzk3NzY5ODAxLCJleHAiOjE3OTc4NTYyMDF9.txcx8e7W2llt8O5nPA6r3Qv4PW8c5jyOLlDEhsADRHw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n \"title\": \"Créer la page d'accueil\",\r\n \"description\": \"Maquette et intégration\",\r\n \"dueDate\": \"2026-12-31\",\r\n \"assigneeIds\": [\"6b1132cfebe448ac7602d565\", \"6b1132faebe448ac7602d567\"]\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/projects/6b27c6fab1dafabcd3315aef/tickets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects",
+            "6b27c6fab1dafabcd3315aef",
+            "tickets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "test d'erreur (authorisation)dans un projet",
+      "request": {
+        "auth": {
+          "type": "bearer"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "GET /api/tickets/:id{\r\n \"title\": \"Test Dan\",\r\n \"description\": \"Non-membre\",\r\n \"dueDate\": \"2026-12-31\"\r\n}\r\n\r\n\r\n\r\n\r\n\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/projects/6b27c6fab1dafabcd3315aef/tickets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "projects",
+            "6b27c6fab1dafabcd3315aef",
+            "tickets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "changement info de planning",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJlN2ViZTQ0OGFjNzYwMmQ1NjYiLCJlbWFpbCI6ImJvYkB0ZXN0LmNvbSIsImlhdCI6MTc5Nzc3NDIzNywiZXhwIjoxNzk3ODYwNjM3fQ.w3wE0paO34tlb0ZoJcSsxcGAuIsi3Q2GFCc3ldc0pqI",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n \"title\": \"Nouveau titre 2\",\r\n \"dueDate\": \"2027-01-15\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tickets/6b27caabb1dafabcd3315af0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tickets",
+            "6b27caabb1dafabcd3315af0"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzJmYWViZTQ0OGFjNzYwMmQ1NjciLCJlbWFpbCI6ImNobG9lQHRlc3QuY29tIiwiaWF0IjoxNzk3NzczMTI4LCJleHAiOjE3OTc4NTk1Mjh9.mQFIze8T-hzzWHbkXEJzs6LThc4vKC1tiY7ZCaH6HJw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/tickets/6b27caabb1dafabcd3315af0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tickets",
+            "6b27caabb1dafabcd3315af0"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New request",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjExMzMwOWViZTQ0OGFjNzYwMmQ1NjgiLCJlbWFpbCI6ImRhbkB0ZXN0LmNvbSIsImlhdCI6MTc5Nzc3NTU3MSwiZXhwIjoxNzk3ODYxOTcxfQ.E7WQWoev6fXkIscs8yxugmktM9UsY1bWUElO48Ho9v8",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tickets/6b27caabb1dafabcd3315af0/comments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tickets",
+            "6b27caabb1dafabcd3315af0",
+            "comments"
           ]
         }
       },

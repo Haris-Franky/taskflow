@@ -21,14 +21,6 @@ export function useProjects() {
   });
 }
 
-export function useProject(id: string) {
-  return useQuery({
-    queryKey: projectKeys.detail(id),
-    queryFn: async () => (await api.get<ProjectDetail>(`/projects/${id}`)).data,
-    retry: false, // un 404 doit s'afficher tout de suite
-  });
-}
-
 export function useCreateProject() {
   const qc = useQueryClient();
   return useMutation({
@@ -57,12 +49,6 @@ export function useDeleteProject() {
   });
 }
 
-export function useMembers(projectId: string) {
-  return useQuery({
-    queryKey: projectKeys.members(projectId),
-    queryFn: async () => (await api.get<Member[]>(`/projects/${projectId}/members`)).data,
-  });
-}
 
 export function useAddMember(projectId: string) {
   const qc = useQueryClient();
@@ -84,3 +70,20 @@ export function useRemoveMember(projectId: string) {
       qc.invalidateQueries({ queryKey: projectKeys.all, exact: vars.self }),
   });
 }
+
+export function useProject(id: string) {
+    return useQuery({
+      queryKey: projectKeys.detail(id),
+      queryFn: async () => (await api.get<ProjectDetail>(`/projects/${id}`)).data,
+      enabled: id !== '',
+      retry: false,
+    });
+  }
+  
+  export function useMembers(projectId: string) {
+    return useQuery({
+      queryKey: projectKeys.members(projectId),
+      queryFn: async () => (await api.get<Member[]>(`/projects/${projectId}/members`)).data,
+      enabled: projectId !== '',
+    });
+  }
