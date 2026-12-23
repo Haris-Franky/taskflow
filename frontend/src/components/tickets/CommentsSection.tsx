@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { getErrorMessage } from '@/api/client';
 import { useAddComment, useComments, useDeleteComment, useUpdateComment } from '@/api/tickets';
 import ConfirmDialog from '@/components/ConfirmDialog';
-import { PersonAvatar } from '@/components/PersonAvatar';
+import { PersonAvatar } from '@/components/personAvatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
